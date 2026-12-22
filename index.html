@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Canteen Ordering System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home">Canteen Lab</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#variables">Variables &amp; Scope</a>
+    <a href="#functions">Functions</a>
+    <a href="#events">Events</a>
+    <a href="#triggers">Event Triggers</a>
+    <a href="#popups">Popup Boxes</a>
+    <a href="#menu">Food Menu &amp; Cart</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <h1>Campus Canteen Ordering System</h1>
+    <p class="lead">A hands-on JavaScript lab. Each section explains one concept, shows the code, and lets you run it with a button. Output appears under the buttons and in the browser console (press F12).</p>
+  </section>
+
+  <!-- MODULE 1 -->
+  <section id="variables">
+    <h2>JavaScript Variables &amp; Scope</h2>
+    <p><code>var</code> is function or globally scoped and can be redeclared. <code>let</code> is block scoped and can be reassigned. <code>const</code> is block scoped and cannot be reassigned. Scope decides where a variable can be read.</p>
+    <pre><code>var canteenNameVar = "Campus Canteen";
+let cartItems = 0;
+const GST_RATE = 0.05;</code></pre>
+    <div class="actions">
+      <button id="scopeBtn">Explore Variable Scope</button>
+    </div>
+    <pre class="output" id="scopeOut" aria-live="polite"></pre>
+  </section>
+
+  <!-- MODULE 2 -->
+  <section id="functions">
+    <h2>JavaScript Functions</h2>
+    <p>A function is a reusable block of code. It runs when it is called. The buttons below run each function type.</p>
+    <pre><code>function calculateTotal(price, quantity) { return price * quantity; }
+const calculateGST = function (amount) { return amount * GST_RATE; };
+const calculateDiscount = (amount) =&gt; amount * 0.10;
+(function initApp() { console.log("Initialized"); })();</code></pre>
+    <div class="actions">
+      <button id="declBtn">Execute Function Declaration</button>
+      <button id="exprBtn">Execute Function Expression</button>
+      <button id="arrowBtn">Execute Arrow Function</button>
+      <button id="anonBtn">Execute Anonymous Function</button>
+      <button id="iifeBtn">Execute IIFE</button>
+    </div>
+    <pre class="output" id="funcOut" aria-live="polite"></pre>
+  </section>
+
+  <!-- MODULE 3 -->
+  <section id="events">
+    <h2>JavaScript Events</h2>
+    <p>An event is something the browser detects, such as a click, a key press, a form submit or a window resize. JavaScript reacts to it with a function.</p>
+
+    <h3>Mouse events</h3>
+    <p>Hover the card, then click, double-click, and press and release the button.</p>
+    <div class="hover-card" id="hoverCard">Hover over me</div>
+    <div class="actions">
+      <button id="mouseBtn">Click, Double-click or Press Me</button>
+      <button id="testMouseBtn">Test Mouse Events</button>
+    </div>
+
+    <h3>Keyboard events</h3>
+    <p>Click the box and type. Each key press is printed below.</p>
+    <input type="text" id="keyTest" placeholder="Type here">
+    <div class="actions">
+      <button id="testKeyBtn">Test Keyboard Events</button>
+    </div>
+
+    <h3>Form events</h3>
+    <form id="orderForm">
+      <div class="field-row">
+        <label for="nameField">Customer name</label><br>
+        <input type="text" id="nameField" placeholder="Your name">
+      </div>
+      <div class="field-row">
+        <label for="quantityInput">Quantity</label><br>
+        <input type="number" id="quantityInput" min="1" value="1">
+      </div>
+      <button type="submit">Submit Form</button>
+    </form>
+    <div class="actions">
+      <button id="testFormBtn">Test Form Events</button>
+    </div>
+
+    <h3>Window and document events</h3>
+    <p>Resize the browser window and scroll down to see those events. The Back to top button appears after scrolling.</p>
+    <pre class="output" id="eventOut" aria-live="polite"></pre>
+  </section>
+
+  <!-- MODULE 4 -->
+  <section id="triggers">
+    <h2>JavaScript Event Triggers and Event Handling</h2>
+    <p>Handlers can be attached inline in HTML, through a DOM property, or with <code>addEventListener()</code>. Events can also be fired from code with <code>click()</code>, <code>dispatchEvent()</code> or <code>CustomEvent</code>.</p>
+    <pre><code>&lt;button onclick="showMessage()"&gt;Click Me&lt;/button&gt;
+button.onclick = function () { ... };
+button.addEventListener("click", handler);
+button.removeEventListener("click", handler);
+button.click();
+document.dispatchEvent(new CustomEvent("orderPlaced", { detail: {...} }));</code></pre>
+
+    <div class="actions">
+      <button onclick="showMessage()">Inline Handler (onclick)</button>
+      <button id="domPropBtn">DOM Property Handler</button>
+    </div>
+
+    <div class="actions">
+      <button id="demoBtn">Demo Button (addEventListener)</button>
+      <button id="triggerBtn">Trigger Event</button>
+      <button id="removeListenerBtn">Remove Event Listener</button>
+    </div>
+
+    <div class="actions">
+      <button id="autoAddBtn">Auto Add to Cart</button>
+      <button id="customBtn">Generate Custom Event</button>
+    </div>
+
+    <pre class="output" id="triggerOut" aria-live="polite"></pre>
+  </section>
+
+  <!-- MODULE 5 -->
+  <section id="popups">
+    <h2>JavaScript Popup Boxes</h2>
+    <p><code>alert()</code> shows a message. <code>confirm()</code> returns <code>true</code> or <code>false</code>. <code>prompt()</code> returns the typed text, or <code>null</code> if cancelled.</p>
+    <pre><code>alert("Order placed successfully!");
+let ok = confirm("Do you want to place the order?");
+let customerName = prompt("Enter your name:");</code></pre>
+    <div class="actions">
+      <button id="alertBtn">Alert Box</button>
+      <button id="confirmBtn">Confirm Order</button>
+      <button id="nameBtn">Enter Customer Name</button>
+    </div>
+    <pre class="output" id="popupOut" aria-live="polite"></pre>
+    <p class="status" id="customerNameOut"></p>
+  </section>
+
+  <!-- MINI APPLICATION -->
+  <section id="menu">
+    <h2>Food Menu &amp; Shopping Cart</h2>
+    <p>Add items to the cart, change quantities, remove items, and check out. GST is 5%. Orders of ₹300 or more get 10% off.</p>
+
+    <label for="menuSearch">Search food</label><br>
+    <input type="text" id="menuSearch" placeholder="Type a food name">
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <h3>Your cart</h3>
+    <p class="status" id="cartCount">Items in cart: 0</p>
+    <div id="cartPanel">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+    </div>
+
+    <div class="bill">
+      <div><span>Subtotal</span><span id="subtotalOut">₹0.00</span></div>
+      <div><span>GST (5%)</span><span id="gstOut">₹0.00</span></div>
+      <div><span>Discount (10% over ₹300)</span><span id="discountOut">₹0.00</span></div>
+      <div class="grand"><span>Final bill</span><span id="grandOut">₹0.00</span></div>
+    </div>
+
+    <div class="actions">
+      <button id="placeOrderBtn">Place Order</button>
+      <button id="clearCartBtn">Clear Cart</button>
+    </div>
+    <p class="status" id="orderStatus" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<button id="backToTop">Back to top</button>
+
+</body>
+</html>
