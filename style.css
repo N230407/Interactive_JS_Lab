@@ -285,3 +285,54 @@ td.qty span {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Animation additions ---------- */
+
+/* Keep hero text above the Vanta.js canvas */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.hero > h1,
+.hero > .lead,
+.hero > .stats {
+  position: relative;
+  z-index: 1;
+}
+
+/* CountUp.js stats row */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.stats div {
+  min-width: 110px;
+}
+
+.stats span {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--tomato);
+}
+
+.stats small {
+  font-size: 0.9rem;
+}
+
+/* particles.js banner above the food menu */
+.particles-band {
+  position: relative;
+  height: 130px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow: hidden;
+}

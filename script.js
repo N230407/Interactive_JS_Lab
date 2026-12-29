@@ -108,6 +108,23 @@ function runIIFE() {
   printTo("funcOut", appStatus);
 }
 
+/* ---------- Connect buttons to the functions above ---------- */
+
+// Module 1: scope button
+document.getElementById("scopeBtn").addEventListener("click", exploreScope);
+
+// Module 2: function buttons
+document.getElementById("declBtn").addEventListener("click", runDeclaration);
+document.getElementById("exprBtn").addEventListener("click", runExpression);
+document.getElementById("arrowBtn").addEventListener("click", runArrow);
+document.getElementById("iifeBtn").addEventListener("click", runIIFE);
+
+// Anonymous function: a function with no name, passed straight to the button
+document.getElementById("anonBtn").addEventListener("click", function () {
+  clearBox("funcOut");
+  printTo("funcOut", "Anonymous function ran on button click");
+});
+
 /* ---------- MODULE 3: Events ---------- */
 
 // Mouse events on the hover card
@@ -271,12 +288,15 @@ function renderMenu(filter = "") {
       const card = document.createElement("article");
       card.className = "food-card";
       card.dataset.name = item.name;
+      card.setAttribute("data-aos", "zoom-in");
       card.innerHTML =
         "<h3>" + item.name + "</h3>" +
         '<p class="price">₹' + item.price + "</p>" +
         '<button class="add-btn">Add to Cart</button>';
       grid.appendChild(card);
     });
+
+  if (window.AOS) AOS.refresh();
 }
 
 // Add an item to the cart (function with parameters)
@@ -419,6 +439,69 @@ document.getElementById("placeOrderBtn").addEventListener("click", () => {
   renderCart();
   setStatus("Order " + orderId + " placed for " + name.trim() + ".");
 });
+
+/* ---------- Animation libraries ---------- */
+
+// AOS: fade and zoom elements in as they scroll into view
+if (window.AOS) {
+  AOS.init({ duration: 800, once: true, offset: 60 });
+}
+
+// Vanta.js: animated net background behind the home section
+if (window.VANTA && window.THREE) {
+  VANTA.NET({
+    el: "#home",
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 280.0,
+    minWidth: 200.0,
+    scale: 1.0,
+    scaleMobile: 1.0,
+    color: 0xc44d2e,
+    backgroundColor: 0xf5efe3,
+    points: 9.0,
+    maxDistance: 20.0,
+    spacing: 18.0
+  });
+}
+
+// particles.js: floating particles in the menu banner
+if (window.particlesJS) {
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 40, density: { enable: true, value_area: 800 } },
+      color: { value: "#3F6B4E" },
+      shape: { type: "circle" },
+      opacity: { value: 0.5 },
+      size: { value: 3, random: true },
+      line_linked: { enable: true, distance: 140, color: "#3F6B4E", opacity: 0.4, width: 1 },
+      move: { enable: true, speed: 2 }
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: { enable: true, mode: "grab" },
+        onclick: { enable: true, mode: "push" },
+        resize: true
+      },
+      modes: {
+        grab: { distance: 140, line_linked: { opacity: 0.7 } },
+        push: { particles_nb: 3 }
+      }
+    },
+    retina_detect: true
+  });
+}
+
+// CountUp.js: count the stat numbers up from 0
+if (window.countUp) {
+  const { CountUp } = countUp;
+  new CountUp("statSections", 7).start();
+  new CountUp("statFood", 5).start();
+  new CountUp("statGst", 5).start();
+  new CountUp("statDiscount", 10).start();
+}
 
 /* ---------- Start the application ---------- */
 renderMenu();
